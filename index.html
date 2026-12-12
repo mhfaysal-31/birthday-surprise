@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little World For You 💙</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: INTRO -->
+    <section class="screen intro active" id="screen1">
+        <div class="screen-content">
+            <p class="subtitle">A SPECIAL SURPRISE</p>
+            <h1>A Little World <span>For You 💙</span></h1>
+            <p class="intro-message">My little kocchop-,-</p>
+            <button id="introBtn">Open Your Surprise 💙</button>
+        </div>
+    </section>
+
+
+    <!-- SCREEN 2: BIRTHDAY -->
+    <section class="screen birthday" id="screen2">
+        <div class="screen-content">
+            <p class="subtitle">TODAY IS ALL ABOUT YOU</p>
+            <h1>Happy Birthday</h1>
+            <h2>My little kocchop🫂-,-</h2>
+            <div class="ft-heart">
+    <span>FT</span>
+</div>
+            <p>May your day be filled with happiness, love and beautiful moments.</p>
+            <button class="next-btn">Continue ✨</button>
+        </div>
+    </section>
+
+
+    <!-- SCREEN 3: CAKE -->
+    <section class="screen cake-screen" id="screen3">
+        <div class="screen-content">
+
+            <p class="eyebrow">A WISH JUST FOR YOU</p>
+            <h2> My Love🫂🫂</h2>
+
+            <div class="cake-scene">
+                <div class="cake">
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+
+                    <div class="candles">
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cake-plate"></div>
+            </div>
+
+            <p class="cake-message">
+                Close your eyes and make a beautiful wish...
+            </p>
+
+            <button id="wishBtn">Touch Here✨</button>
+            <p id="wishText"></p>
+
+            <button class="next-btn cake-next">
+                See Our Memories 💙
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- SCREEN 4: MEMORY GALLERY -->
+    <section class="screen gallery-screen" id="screen4">
+        <div class="screen-content">
+            <p class="subtitle">OUR LITTLE MOMENTS</p>
+            <h2>Beautiful Memories 💙</h2>
+            <p>Every moment with you is special.</p>
+
+            <div class="gallery">
+                <div class="memory-card">
+                    <img src="assets/photo1.jpg" alt="Our memory 1">
+                    <p>A beautiful moment 💙</p>
+                </div>
+
+                <div class="memory-card">
+                    <img src="assets/photo2.jpg" alt="Our memory 2">
+                    <p>My favourite memory ✨</p>
+                </div>
+
+                <div class="memory-card">
+                    <img src="assets/photo3.jpg" alt="Our memory 3">
+                    <p>Forever in my heart 💙</p>
+                </div>
+            </div>
+
+            <button class="next-btn">One Last Surprise 💌</button>
+        </div>
+    </section>
+
+
+    <!-- SCREEN 5: LOVE LETTER -->
+    <section class="screen letter-screen" id="screen5">
+        <div class="screen-content">
+
+            <p class="subtitle">A LITTLE MESSAGE FROM MY HEART</p>
+
+            <div class="letter-box">
+                <h2>For You, My Love 💙</h2>
+
+                <p>My little kocchop-,-</p>
+
+                <p id="typedLetter"></p>
+
+                <p class="signature">Valobasi tmke onkkk💋</p>
+            </div>
+
+            <button class="next-btn">One More Thing... 🎁</button>
+
+        </div>
+    </section>
+
+
+    <!-- SCREEN 6: BIRTHDAY REQUEST -->
+    <section class="screen birthday-request-screen" id="screen6">
+        <div class="screen-content">
+
+            <p class="subtitle">A LITTLE QUESTION FOR YOU 💙</p>
+
+            <div class="birthday-request-box">
+
+                <div class="gift-icon">🎁</div>
+
+                <h2>What Do You Want From Me?</h2>
+
+                <p class="request-message">
+                    My little kocchop-,-,
+                    it's your special day!
+                    Tell me what you want from me
+                    for your birthday.
+                    I really want to make you happy. 💙
+                </p>
+
+                <form id="birthdayWishForm">
+
+                    <label for="birthdayWish">
+                        Your birthday wish for me 💌
+                    </label>
+
+                    <textarea
+                        id="birthdayWish"
+                        name="birthday_wish"
+                        placeholder="Tell me what you want..."
+                        rows="5"
+                        required
+                    ></textarea>
+
+                    <input
+                        type="text"
+                        name="_honey"
+                        style="display:none"
+                        tabindex="-1"
+                        autocomplete="off"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="_subject"
+                        value="A Birthday Wish from My Little Kocchop 💙"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="_template"
+                        value="table"
+                    >
+
+                    <button type="submit" id="sendWishBtn">
+                        Send Your Wish 💌
+                    </button>
+
+                </form>
+
+                <p id="wishStatus" role="status" aria-live="polite"></p>
+
+            </div>
+
+            <p class="final-note">
+                Whatever you wish for, I hope I can make it come true. 💙
+            </p>
+
+        </div>
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

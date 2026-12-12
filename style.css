@@ -1,0 +1,1391 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #050b1c;
+    --blue: #398cff;
+    --light-blue: #9bd7ff;
+    --white: #f5f8ff;
+}
+
+body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 30px 18px;
+    background:
+        radial-gradient(ellipse at 50% 40%, #10264b 0%, #081329 48%, #030817 100%);
+}
+
+.screen.active {
+    display: flex;
+    animation: screenReveal 0.9s ease both;
+}
+
+@keyframes screenReveal {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.screen-content {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: #80c7ff;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+h2 {
+    font-size: clamp(27px, 6vw, 42px);
+    margin-bottom: 20px;
+}
+
+button {
+    border: 1px solid rgba(151, 205, 255, 0.5);
+    background: linear-gradient(135deg, #388fff, #1750b9);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(48, 132, 255, 0.3);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px rgba(48, 132, 255, 0.6);
+}
+
+.next-btn {
+    margin-top: 25px;
+}
+
+/* INTRO */
+
+.intro h1 {
+    font-size: clamp(35px, 8vw, 58px);
+    line-height: 1.25;
+    margin-bottom: 30px;
+}
+
+.intro h1 span {
+    color: #8dcaff;
+}
+
+/* BIRTHDAY */
+
+.birthday h1 {
+    font-size: clamp(42px, 10vw, 72px);
+    color: #b9dcff;
+    text-shadow: 0 0 30px #318cff;
+}
+
+.heart {
+    font-size: 75px;
+    margin: 25px 0;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.16); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+}
+
+/* CAKE SCREEN */
+
+.cake-screen {
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(25, 83, 155, 0.35), transparent 55%),
+        linear-gradient(160deg, #07152f, #030817);
+}
+
+.cake-scene {
+    position: relative;
+    width: 310px;
+    height: 290px;
+    margin: 30px auto 5px;
+    perspective: 900px;
+}
+
+.cake {
+    position: absolute;
+    width: 260px;
+    height: 175px;
+    left: 50%;
+    bottom: 42px;
+    transform: translateX(-50%);
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.35));
+}
+
+/* TOP LAYER */
+
+.cake-top {
+    position: absolute;
+    width: 190px;
+    height: 62px;
+    left: 35px;
+    top: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 35% 25%, #ffffff 0%, #c9eaff 18%, transparent 48%),
+        linear-gradient(150deg, #a9dfff, #398bda 55%, #1654a5);
+    box-shadow:
+        inset 0 7px 12px rgba(255,255,255,0.65),
+        inset 0 -9px 15px rgba(8,44,104,0.4),
+        0 5px 12px rgba(0,0,0,0.2);
+    z-index: 5;
+}
+
+.cake-top::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 28px;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    border-top: 3px solid rgba(255,255,255,0.55);
+}
+
+.cake-top::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: -10px;
+    height: 22px;
+    background:
+        radial-gradient(ellipse at 10% 0%, #d8efff 0 10px, transparent 11px),
+        radial-gradient(ellipse at 35% 0%, #c2e5ff 0 13px, transparent 14px),
+        radial-gradient(ellipse at 65% 0%, #d8efff 0 11px, transparent 12px),
+        radial-gradient(ellipse at 90% 0%, #b7ddff 0 12px, transparent 13px);
+    z-index: 2;
+}
+
+/* MIDDLE LAYER */
+
+.cake-middle {
+    position: absolute;
+    width: 230px;
+    height: 75px;
+    left: 15px;
+    top: 42px;
+    border-radius: 12px 12px 50% 50% / 10px 10px 20% 20%;
+    background:
+        radial-gradient(circle at 12% 30%, #e4f4ff 0 3px, transparent 4px),
+        radial-gradient(circle at 35% 72%, #b5dfff 0 3px, transparent 4px),
+        radial-gradient(circle at 70% 32%, #e5f5ff 0 3px, transparent 4px),
+        radial-gradient(circle at 90% 65%, #b5dfff 0 3px, transparent 4px),
+        linear-gradient(90deg, #154d9b, #4b9de5 25%, #a9dcff 50%, #428bd2 76%, #103f85);
+    box-shadow:
+        inset 0 8px 12px rgba(255,255,255,0.4),
+        inset 0 -12px 15px rgba(0,20,65,0.5),
+        0 7px 12px rgba(0,0,0,0.25);
+    z-index: 3;
+}
+
+.cake-middle::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 25px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #d7efff, #6db7f0);
+    box-shadow: 0 4px 7px rgba(0,0,0,0.15);
+}
+
+/* BOTTOM LAYER */
+
+.cake-bottom {
+    position: absolute;
+    width: 260px;
+    height: 85px;
+    left: 0;
+    top: 94px;
+    border-radius: 12px 12px 50% 50% / 10px 10px 18% 18%;
+    background:
+        radial-gradient(circle at 8% 45%, #dff3ff 0 3px, transparent 4px),
+        radial-gradient(circle at 25% 70%, #a9d8ff 0 3px, transparent 4px),
+        radial-gradient(circle at 48% 42%, #e9f7ff 0 3px, transparent 4px),
+        radial-gradient(circle at 72% 70%, #b7e0ff 0 3px, transparent 4px),
+        radial-gradient(circle at 92% 40%, #e9f7ff 0 3px, transparent 4px),
+        linear-gradient(90deg, #0e3474, #236cbd 25%, #72b9ed 50%, #286ebd 76%, #0b2f6c);
+    box-shadow:
+        inset 0 10px 14px rgba(255,255,255,0.35),
+        inset 0 -15px 18px rgba(0,10,50,0.55),
+        0 12px 18px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.cake-bottom::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #c6e8ff, #559fe0);
+    box-shadow: inset 0 4px 7px rgba(255,255,255,0.6);
+}
+
+/* CREAM PEARLS */
+
+.cake-bottom::after {
+    content: "•  ✦  •  ✧  •  ✦  •";
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    bottom: 12px;
+    left: 0;
+    color: #eaf8ff;
+    font-size: 17px;
+    letter-spacing: 7px;
+    text-shadow: 0 0 9px #fff, 0 0 15px #72c8ff;
+}
+
+/* CANDLES */
+
+.cake .candles {
+    position: absolute;
+    left: 50%;
+    top: -48px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 25px;
+    z-index: 10;
+}
+
+.candle {
+    position: relative;
+    width: 10px;
+    height: 47px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        135deg,
+        #eaf7ff 0 5px,
+        #6cbcff 5px 10px
+    );
+    box-shadow:
+        inset -2px 0 3px rgba(0,0,0,0.25),
+        0 0 8px rgba(125,195,255,0.3);
+}
+
+.flame {
+    position: absolute;
+    width: 13px;
+    height: 22px;
+    top: -23px;
+    left: -1px;
+    border-radius: 50% 50% 50% 50%;
+    background: radial-gradient(ellipse at 50% 70%, #fff 0%, #fff7bd 25%, #ffbb45 60%, #ff7b26 100%);
+    box-shadow: 0 0 12px #ffbf59, 0 0 25px rgba(255,165,50,0.7);
+    transform-origin: bottom center;
+    animation: flameFlicker 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes flameFlicker {
+    0% { transform: rotate(-5deg) scale(0.92, 1); }
+    50% { transform: rotate(4deg) scale(1.08, 1.05); }
+    100% { transform: rotate(-3deg) scale(0.95, 1.1); }
+}
+
+/* PLATE */
+
+.cake-plate {
+    position: absolute;
+    width: 300px;
+    height: 35px;
+    left: 50%;
+    bottom: 25px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: linear-gradient(180deg, #d8edff, #5d9ed8 45%, #153e75 100%);
+    box-shadow:
+        0 8px 15px rgba(0,0,0,0.4),
+        inset 0 4px 7px rgba(255,255,255,0.8),
+        0 0 20px rgba(71,153,255,0.2);
+}
+
+.cake-plate::after {
+    content: "";
+    position: absolute;
+    inset: 5px 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* CAKE MESSAGE */
+
+.cake-message {
+    color: #b9d9ff;
+    font-size: 14px;
+    margin: 14px 0 20px;
+}
+
+#wishText {
+    color: #b9e0ff;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-top: 15px;
+    min-height: 25px;
+}
+
+/* SMOKE EFFECT */
+
+.candle-smoke {
+    position: absolute;
+    width: 9px;
+    height: 25px;
+    left: 1px;
+    top: -30px;
+    border-radius: 50%;
+    background: linear-gradient(transparent, rgba(220,240,255,0.65), transparent);
+    filter: blur(3px);
+    animation: smokeRise 1.8s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes smokeRise {
+    0% { opacity: 0.8; transform: translateY(0) scale(0.7); }
+    100% { opacity: 0; transform: translateY(-45px) translateX(9px) scale(2); }
+}
+
+/* FIREWORKS */
+
+.fireworks-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+}
+
+.spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #9bd7ff;
+    box-shadow: 0 0 8px #9bd7ff;
+    animation: sparkBurst 1s ease-out forwards;
+}
+
+@keyframes sparkBurst {
+    from { opacity: 1; transform: translate(0,0) scale(1); }
+    to { opacity: 0; transform: translate(var(--x),var(--y)) scale(0); }
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.memory-card {
+    padding: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(150,205,255,0.25);
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.memory-card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.memory-card p {
+    font-size: 11px;
+    margin-top: 9px;
+    color: #c8e4ff;
+}
+
+/* LOVE LETTER */
+
+.letter-box {
+    padding: 28px 22px;
+    border: 1px solid rgba(140,195,255,0.25);
+    border-radius: 18px;
+    background: rgba(20,45,85,0.45);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    line-height: 1.9;
+    text-align: left;
+}
+
+#typedLetter {
+    white-space: pre-wrap;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 25px;
+    color: #9bd7ff;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .screen {
+        padding: 25px 15px;
+    }
+
+    .cake-scene {
+        transform: scale(0.88);
+        transform-origin: center top;
+        margin-bottom: -25px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .letter-box {
+        padding: 22px 17px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .cake-scene {
+        transform: scale(0.78);
+        margin-bottom: -45px;
+    }
+}
+.cake {
+    bottom: 42px;
+}
+
+.cake-plate {
+    bottom: 25px;
+}
+
+/* EXTRA CAKE POLISH */
+
+.cake {
+    animation: cakeFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+.cake-top {
+    animation: frostingGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes frostingGlow {
+    from {
+        filter: brightness(1);
+        box-shadow:
+            inset 0 7px 12px rgba(255,255,255,0.65),
+            inset 0 -9px 15px rgba(8,44,104,0.4),
+            0 5px 12px rgba(0,0,0,0.2);
+    }
+    to {
+        filter: brightness(1.16);
+        box-shadow:
+            inset 0 7px 15px rgba(255,255,255,0.85),
+            inset 0 -9px 15px rgba(8,44,104,0.4),
+            0 0 20px rgba(112,190,255,0.3);
+    }
+}
+
+.cake-bottom::after {
+    animation: pearlShine 2s ease-in-out infinite alternate;
+}
+
+@keyframes pearlShine {
+    from {
+        opacity: 0.65;
+        text-shadow: 0 0 5px #fff;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 12px #fff, 0 0 20px #72c8ff;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cake,
+    .cake-top,
+    .cake-bottom::after {
+        animation: none;
+    }
+}
+
+/* MAGICAL CAKE SPARKLES */
+
+.cake-scene::before,
+.cake-scene::after {
+    content: "✦";
+    position: absolute;
+    color: #d8f1ff;
+    font-size: 19px;
+    text-shadow:
+        0 0 8px #8bd4ff,
+        0 0 18px #398cff;
+    pointer-events: none;
+    z-index: 12;
+    animation: magicalSparkle 2.5s ease-in-out infinite;
+}
+
+.cake-scene::before {
+    top: 45px;
+    left: 5px;
+}
+
+.cake-scene::after {
+    top: 105px;
+    right: 2px;
+    font-size: 14px;
+    animation-delay: 1.2s;
+}
+
+@keyframes magicalSparkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.5) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(90deg);
+    }
+}
+/* FINAL CAKE & PLATE ALIGNMENT FIX */
+
+.cake {
+    bottom: 48px !important;
+    z-index: 2;
+}
+
+.cake-plate {
+    bottom: 32px !important;
+    z-index: 1;
+}
+/* FLOATING HEARTS LAYER */
+
+.floating-hearts {
+    z-index: 1;
+}
+
+.screen-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =====================================
+   GRAND CINEMATIC FIREWORKS
+===================================== */
+
+.fireworks-layer {
+    z-index: 50;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    transform: translate(-50%, -50%);
+}
+
+/* Bright explosion center */
+
+.firework-flash {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        #b9e5ff 25%,
+        rgba(90, 160, 255, 0.5) 55%,
+        transparent 75%
+    );
+    transform: translate(-50%, -50%);
+    animation: fireworkFlash 0.65s ease-out forwards;
+}
+
+@keyframes fireworkFlash {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+    45% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(2.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.5);
+    }
+}
+
+/* Main sparks */
+
+.fireworks-layer .spark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    animation: grandSparkBurst 1.8s ease-out forwards;
+}
+
+@keyframes grandSparkBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1.5);
+    }
+    65% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0.1);
+    }
+}
+
+/* Long glowing trails */
+
+.firework-trail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 16px;
+    border-radius: 50%;
+    transform-origin: center;
+    animation: grandTrailBurst 1.7s ease-out forwards;
+}
+
+@keyframes grandTrailBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scaleY(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scaleY(0.2);
+    }
+}
+
+/* =====================================
+   GOLDEN MAGICAL GLITTER
+===================================== */
+
+.screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(255, 220, 140, 0.95) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 2px),
+        radial-gradient(circle, rgba(125, 195, 255, 0.8) 1px, transparent 2px);
+
+    background-size: 95px 110px, 145px 160px, 180px 190px;
+    background-position: 0 0, 40px 70px, 90px 30px;
+
+    opacity: 0.45;
+    animation: goldenGlitter 12s linear infinite;
+}
+
+@keyframes goldenGlitter {
+    0% {
+        background-position: 0 0, 40px 70px, 90px 30px;
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+
+    100% {
+        background-position: 0 220px, 40px 290px, 90px 250px;
+        opacity: 0.25;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screen::before {
+        animation: none;
+    }
+}
+
+/* =====================================
+   3D MAGICAL CAKE LIGHT AURA
+===================================== */
+
+.cake-scene {
+    isolation: isolate;
+}
+
+.cake-scene {
+    filter: drop-shadow(0 0 12px rgba(75, 160, 255, 0.12));
+}
+
+.cake-scene .cake {
+    z-index: 3;
+}
+
+.cake-scene::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 180px;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(75, 165, 255, 0.38) 0%,
+        rgba(50, 125, 255, 0.18) 42%,
+        transparent 72%
+    );
+
+    filter: blur(22px);
+    z-index: 0;
+    animation: cakeAuraPulse 3.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.cake-scene::after {
+    color: #fff0b5;
+    text-shadow:
+        0 0 8px #fff,
+        0 0 18px #ffd77a,
+        0 0 30px #78c8ff;
+}
+
+@keyframes cakeAuraPulse {
+    0%, 100% {
+        opacity: 0.45;
+        scale: 0.85;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.2;
+    }
+}
+
+/* =====================================
+   FLOATING GOLDEN MAGIC
+===================================== */
+
+.cake-scene {
+    overflow: visible;
+}
+
+.cake-scene .cake {
+    position: absolute;
+}
+
+.cake-scene {
+    background-image:
+        radial-gradient(circle, #ffe6a3 1px, transparent 2px),
+        radial-gradient(circle, #a9dcff 1.5px, transparent 2px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px);
+
+    background-size: 75px 85px, 110px 120px, 145px 155px;
+    background-position: 10px 20px, 45px 60px, 80px 15px;
+
+    animation: magicDust 8s linear infinite;
+}
+
+@keyframes magicDust {
+    from {
+        background-position: 10px 20px, 45px 60px, 80px 15px;
+    }
+
+    to {
+        background-position: 10px -150px, 45px -120px, 80px -185px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cake-scene {
+        animation: none;
+    }
+}
+
+/* =====================================
+   REALISTIC CANDLE FLAME GLOW
+===================================== */
+
+.candle {
+    box-shadow:
+        inset -2px 0 3px rgba(0,0,0,0.25),
+        0 0 8px rgba(125,195,255,0.4),
+        0 0 18px rgba(90,160,255,0.2);
+}
+
+.flame {
+    z-index: 2;
+    filter: drop-shadow(0 0 5px #ffb347);
+    animation: realisticFlame 0.55s ease-in-out infinite alternate;
+}
+
+.flame::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(255, 170, 55, 0.2);
+    filter: blur(9px);
+    z-index: -1;
+}
+
+@keyframes realisticFlame {
+    0% {
+        transform: rotate(-7deg) scale(0.9, 1);
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: rotate(5deg) scale(1.08, 1.12);
+        opacity: 1;
+    }
+
+    100% {
+        transform: rotate(-4deg) scale(0.95, 1.06);
+        opacity: 0.9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flame {
+        animation: none;
+    }
+}
+
+/* =====================================
+   BLUE MAGICAL FLOATING ORBS
+===================================== */
+
+.cake-scene {
+    background-image:
+        radial-gradient(circle, #bce8ff 0 2px, rgba(75,160,255,0.5) 4px, transparent 12px),
+        radial-gradient(circle, #8acaff 0 2px, rgba(50,130,255,0.4) 5px, transparent 14px),
+        radial-gradient(circle, #ffffff 0 1px, rgba(100,180,255,0.4) 4px, transparent 11px),
+        radial-gradient(circle, #9bd7ff 0 2px, rgba(60,140,255,0.35) 5px, transparent 13px),
+        radial-gradient(circle, #ffe6a3 1px, transparent 2px),
+        radial-gradient(circle, #a9dcff 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px);
+
+    background-size:
+        90px 100px,
+        110px 130px,
+        130px 120px,
+        100px 140px,
+        75px 85px,
+        110px 120px,
+        145px 155px;
+
+    background-position:
+        10px 20px,
+        45px 60px,
+        80px 15px,
+        20px 90px,
+        10px 20px,
+        45px 60px,
+        80px 15px;
+
+    background-repeat: repeat;
+    animation: orbFloat 9s linear infinite;
+}
+
+@keyframes orbFloat {
+    from {
+        background-position:
+            10px 20px, 45px 60px, 80px 15px, 20px 90px,
+            10px 20px, 45px 60px, 80px 15px;
+    }
+
+    to {
+        background-position:
+            10px -180px, 45px -140px, 80px -200px, 20px -110px,
+            10px -150px, 45px -120px, 80px -185px;
+    }
+}
+
+/* =====================================
+   3D FLOATING LIGHT PARTICLES
+===================================== */
+
+.cake-scene {
+    position: relative;
+    isolation: isolate;
+}
+
+.cake-scene .cake::before,
+.cake-scene .cake::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    background: #dff6ff;
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #64baff,
+        0 0 30px #258cff;
+    animation: cakeParticleFloat 3s ease-in-out infinite;
+}
+
+.cake-scene .cake::before {
+    left: -30px;
+    top: 35px;
+}
+
+.cake-scene .cake::after {
+    right: -30px;
+    top: 85px;
+    animation-delay: 1.4s;
+}
+
+@keyframes cakeParticleFloat {
+    0%, 100% {
+        transform: translateY(10px) scale(0.7);
+        opacity: 0.35;
+    }
+
+    50% {
+        transform: translateY(-28px) scale(1.4);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cake-scene .cake::before,
+    .cake-scene .cake::after {
+        animation: none;
+    }
+}
+
+/* =====================================
+   MAGICAL GLOWING CAKE PLATE
+===================================== */
+
+.cake-plate {
+    animation: magicalPlateGlow 2.8s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes magicalPlateGlow {
+    0%, 100% {
+        filter: brightness(0.9);
+        box-shadow:
+            0 0 10px rgba(70, 150, 255, 0.35),
+            0 0 22px rgba(70, 150, 255, 0.2);
+    }
+
+    50% {
+        filter: brightness(1.3);
+        box-shadow:
+            0 0 16px rgba(130, 205, 255, 0.8),
+            0 0 35px rgba(70, 150, 255, 0.65),
+            0 0 55px rgba(70, 150, 255, 0.3);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cake-plate {
+        animation: none;
+    }
+}
+
+/* =====================================
+   MAGICAL CANDLE SMOKE
+===================================== */
+
+.smoke {
+    position: absolute;
+    width: 12px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        rgba(220, 245, 255, 0.65),
+        rgba(150, 205, 255, 0.18),
+        transparent 75%
+    );
+    filter: blur(4px);
+    pointer-events: none;
+    animation: magicalSmokeRise 2.2s ease-out forwards;
+}
+
+@keyframes magicalSmokeRise {
+    0% {
+        opacity: 0.8;
+        transform: translateY(0) scale(0.7);
+    }
+
+    45% {
+        opacity: 0.55;
+        transform: translateY(-28px) translateX(5px) scale(1.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-65px) translateX(-7px) scale(2.2);
+    }
+}
+
+/* =====================================
+   BLUE ENERGY AROUND CANDLE FLAMES
+===================================== */
+
+.candle {
+    position: relative;
+}
+
+.candle .flame {
+    z-index: 3;
+    filter:
+        drop-shadow(0 0 5px #fff)
+        drop-shadow(0 0 12px #65baff)
+        drop-shadow(0 0 22px #258cff);
+}
+
+.candle .flame::before {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(110, 190, 255, 0.65);
+    border-radius: 50%;
+    box-shadow:
+        0 0 8px rgba(80, 165, 255, 0.8),
+        inset 0 0 8px rgba(80, 165, 255, 0.3);
+    animation: candleEnergyPulse 1.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes candleEnergyPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(0.75);
+        opacity: 0.35;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .candle .flame::before {
+        animation: none;
+    }
+}
+
+/* =====================================
+   MAGICAL BIRTHDAY WISH REVEAL
+===================================== */
+
+#wishText {
+    color: #e5f5ff;
+    text-shadow:
+        0 0 8px rgba(120, 195, 255, 0.9),
+        0 0 18px rgba(55, 145, 255, 0.75),
+        0 0 32px rgba(55, 145, 255, 0.5);
+    letter-spacing: 1px;
+    animation: wishReveal 1.8s ease both;
+}
+
+@keyframes wishReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.92);
+        filter: blur(8px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.04);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #wishText {
+        animation: none;
+    }
+}
+
+/* =====================================
+   SCREEN 6 - BIRTHDAY REQUEST 🎁
+===================================== */
+
+.birthday-request-screen {
+    background:
+        radial-gradient(ellipse at top, rgba(35, 110, 210, 0.18), transparent 55%),
+        linear-gradient(145deg, #050b1c, #07152d, #030817);
+}
+
+.birthday-request-box {
+    width: min(90vw, 520px);
+    margin: 25px auto;
+    padding: 30px 24px;
+    border: 1px solid rgba(120, 190, 255, 0.35);
+    border-radius: 22px;
+    background: rgba(10, 27, 55, 0.72);
+    box-shadow:
+        0 0 25px rgba(45, 135, 255, 0.2),
+        inset 0 0 25px rgba(70, 150, 255, 0.06);
+    backdrop-filter: blur(12px);
+}
+
+.gift-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px rgba(100, 180, 255, 0.7));
+    animation: giftFloat 3s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.birthday-request-box h2 {
+    color: #e7f5ff;
+    font-size: clamp(23px, 5vw, 32px);
+    text-shadow: 0 0 15px rgba(80, 160, 255, 0.5);
+    margin-bottom: 18px;
+}
+
+.request-message {
+    color: #c8dcf5;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+#birthdayWishForm {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    text-align: left;
+}
+
+#birthdayWishForm label {
+    color: #d8edff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#birthdayWish {
+    width: 100%;
+    min-height: 125px;
+    resize: vertical;
+    padding: 15px;
+    border: 1px solid rgba(120, 190, 255, 0.4);
+    border-radius: 13px;
+    outline: none;
+    background: rgba(3, 12, 30, 0.8);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    transition: 0.3s ease;
+}
+
+#birthdayWish::placeholder {
+    color: #8da9c8;
+}
+
+#birthdayWish:focus {
+    border-color: #64baff;
+    box-shadow: 0 0 15px rgba(65, 155, 255, 0.35);
+}
+
+#birthdayWishForm button {
+    width: 100%;
+    margin-top: 8px;
+    background: linear-gradient(110deg, #1768d5, #398cff, #1768d5);
+    box-shadow: 0 0 18px rgba(55, 140, 255, 0.35);
+}
+
+#birthdayWishForm button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#wishStatus {
+    min-height: 25px;
+    margin-top: 18px;
+    color: #a9dcff;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.final-note {
+    color: #b9d8fa;
+    font-size: 14px;
+    margin: 15px auto;
+    max-width: 330px;
+    line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+    .birthday-request-box {
+        padding: 24px 17px;
+        margin: 18px auto;
+    }
+
+    .gift-icon {
+        font-size: 45px;
+    }
+
+    #birthdayWish {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gift-icon {
+        animation: none;
+    }
+}
+/* FT TYPOGRAPHY HEART */
+
+.ft-heart {
+    width: 180px;
+    height: 160px;
+    position: relative;
+    margin: 25px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: ftPulse 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px #398cff);
+}
+
+.ft-heart::before,
+.ft-heart::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 140px;
+    background: linear-gradient(145deg, #8bd4ff, #398cff, #0750b5);
+    border-radius: 90px 90px 0 0;
+}
+
+.ft-heart::before {
+    left: 90px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.ft-heart::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.ft-heart span {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px #fff, 0 0 22px #398cff;
+    margin-top: 10px;
+}
+
+@keyframes ftPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.09);
+    }
+}
