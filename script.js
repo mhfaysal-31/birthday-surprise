@@ -188,7 +188,7 @@ function startFireworkShow() {
         }, index * 450);
     });
 
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 10; i++) {
         setTimeout(() => {
             if (screens[currentScreen].id !== "screen2") return;
 
@@ -253,7 +253,7 @@ function startWishFireworks() {
     const width = window.innerWidth;
     const height = window.innerHeight;
 
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 20; i++) {
         setTimeout(() => {
             createGrandFirework(
                 40 + Math.random() * (width - 80),
@@ -277,7 +277,7 @@ function createConfetti() {
         "#a5d8ff"
     ];
 
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i <40; i++) {
         const confetti = document.createElement("div");
 
         confetti.style.position = "fixed";
@@ -336,7 +336,7 @@ function createFloatingHearts() {
 
         screen.prepend(container);
 
-        for (let i = 0; i < 80; i++) {
+        for (let i = 0; i < 50; i++) {
             const heart = document.createElement("span");
 
             heart.textContent =
