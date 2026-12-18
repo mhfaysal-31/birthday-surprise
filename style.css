@@ -1389,3 +1389,151 @@ button:hover {
         transform: scale(1.09);
     }
 }
+
+
+/* =====================================
+   MOBILE PERFORMANCE OPTIMIZATION 💙
+   Keeps the look, reduces expensive effects on phones.
+===================================== */
+
+/* Stop decorative animations on screens that are not currently visible. */
+.screen:not(.active) .heart,
+.screen:not(.active) .cake,
+.screen:not(.active) .cake-top,
+.screen:not(.active) .cake-bottom::after,
+.screen:not(.active) .cake-plate,
+.screen:not(.active) .flame,
+.screen:not(.active) .gift-icon,
+.screen:not(.active) .cake-scene,
+.screen:not(.active) .cake-scene::before,
+.screen:not(.active) .cake-scene::after {
+    animation-play-state: paused !important;
+}
+
+@media (max-width: 600px) {
+    /* Avoid costly full-screen moving glitter layers. Keep the starry look static. */
+    .screen::before {
+        animation: none !important;
+        opacity: 0.28;
+    }
+
+    /* Cake: retain its blue aura, but remove repeated blur/filter repainting. */
+    .cake-scene {
+        filter: none !important;
+        animation: none !important;
+        background-image:
+            radial-gradient(circle, rgba(188,232,255,.75) 0 1.5px, transparent 5px),
+            radial-gradient(circle, rgba(255,230,163,.65) 1px, transparent 4px);
+        background-size: 105px 115px, 145px 150px;
+        background-position: 10px 20px, 45px 60px;
+    }
+
+    .cake-scene::before {
+        filter: none !important;
+        animation: none !important;
+        opacity: 0.5;
+    }
+
+    .cake-scene::after {
+        text-shadow: 0 0 5px #fff, 0 0 10px #ffd77a;
+        animation-duration: 3.5s !important;
+    }
+
+    .cake,
+    .cake-top,
+    .cake-bottom::after,
+    .cake-plate {
+        animation-duration: 4.5s !important;
+    }
+
+    .cake {
+        filter: drop-shadow(0 10px 10px rgba(0,0,0,.25));
+    }
+
+    .cake-top {
+        filter: none !important;
+        box-shadow:
+            inset 0 5px 9px rgba(255,255,255,.55),
+            inset 0 -7px 10px rgba(8,44,104,.35),
+            0 4px 8px rgba(0,0,0,.18);
+    }
+
+    .cake-bottom::after {
+        text-shadow: 0 0 5px #fff;
+    }
+
+    .cake-plate {
+        filter: none !important;
+        box-shadow:
+            0 5px 10px rgba(0,0,0,.3),
+            inset 0 3px 5px rgba(255,255,255,.65);
+    }
+
+    /* Fewer glow layers around the candles. */
+    .flame,
+    .candle .flame {
+        filter: none !important;
+        box-shadow: 0 0 9px rgba(255,190,80,.65);
+    }
+
+    .flame::after,
+    .candle .flame::before {
+        display: none !important;
+        animation: none !important;
+    }
+
+    .candle {
+        box-shadow: inset -2px 0 3px rgba(0,0,0,.2), 0 0 5px rgba(125,195,255,.25);
+    }
+
+    .candle-smoke,
+    .smoke {
+        filter: none !important;
+    }
+
+    /* Reduce particle glow cost without removing the fireworks. */
+    .fireworks-layer .spark,
+    .firework-trail {
+        box-shadow: 0 0 5px currentColor !important;
+    }
+
+    .firework-flash {
+        width: 25px;
+        height: 25px;
+    }
+
+    /* Blur behind the form is expensive on some Android phones. */
+    .birthday-request-box {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(10,27,55,.94);
+        box-shadow: 0 0 14px rgba(45,135,255,.15);
+    }
+
+    .letter-box,
+    .memory-card {
+        box-shadow: 0 6px 14px rgba(0,0,0,.16);
+    }
+
+    button {
+        box-shadow: 0 0 12px rgba(48,132,255,.22);
+    }
+}
+
+/* Respect the phone's motion-reduction setting. */
+@media (prefers-reduced-motion: reduce) {
+    .screen::before,
+    .cake,
+    .cake-top,
+    .cake-bottom::after,
+    .cake-plate,
+    .cake-scene,
+    .cake-scene::before,
+    .cake-scene::after,
+    .flame,
+    .gift-icon,
+    .heart,
+    .ft-heart {
+        animation: none !important;
+    }
+}
