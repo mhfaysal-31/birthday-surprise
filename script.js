@@ -512,24 +512,33 @@ if (birthdayWishForm) {
                 }
             );
 
-            const result = await response.json();
+           const responseText = await response.text();
+let result = {};
 
-            if (response.ok && (result.success === "true" || result.success === true)) {
-                wishStatus.textContent =
-                    "Your wish has reached me! I can't wait to make you happy. 💙🎁";
+try {
+    result = JSON.parse(responseText);
+} catch (error) {
+    console.error("Invalid response:", responseText);
+}
 
-                birthdayWishForm.reset();
-                sendWishBtn.textContent = "Wish Sent Successfully! 💙";
-            } else {
-                throw new Error("Email submission failed.");
-            }
+if (response.ok && (result.success === "true" || result.success === true)) {
+    wishStatus.textContent =
+        "Your wish has reached me! I can't wait to make you happy. 💙🎁";
 
-        } catch (error) {
-            wishStatus.textContent =
-                "Something went wrong. Please try sending your wish again. 💙";
+    birthdayWishForm.reset();
+    sendWishBtn.textContent = "Wish Sent Successfully! 💙";
+} else {
+    throw new Error("Email submission failed: " + responseText);
+}
 
-            sendWishBtn.disabled = false;
-            sendWishBtn.textContent = "Try Again 💌";
-        }
+} catch (error) {
+    console.error("FormSubmit Error:", error);
+
+    wishStatus.textContent =
+        "Something went wrong. Please try sending your wish again. 💙";
+
+    sendWishBtn.disabled = false;
+    sendWishBtn.textContent = "Try Again 💌";
+}
     });
 }
