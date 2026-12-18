@@ -502,7 +502,7 @@ if (birthdayWishForm) {
 
         try {
             const response = await fetch(
-                "https://formsubmit.co/ajax/mhfaysal444@gmail.com",
+                "https://formsubmit.co/ajax/ug2402060@cse.pstu.ac.bd",
                 {
                     method: "POST",
                     body: new FormData(birthdayWishForm),
