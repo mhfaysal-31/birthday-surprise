@@ -440,7 +440,6 @@ document.addEventListener("visibilitychange", () => {
 const typedLetter = document.getElementById("typedLetter");
 
 const letterMessage = `You are one of the most beautiful parts of my life.
-
 I hope your special day is filled with endless happiness, beautiful memories and countless reasons to smile.
 
 No matter how many birthdays come and go, I wish to see you smiling in every single one of them.
@@ -454,7 +453,7 @@ This is for you...
                     
   # রাগটা একটু কমাও পিচ্চি, এত মিষ্টি মুখে রাগ একদম মানায় না!🐣🥺
 
-Once again Happy Birthday My little kocchop-,-💙`;
+Once again Happy Birthday My little kocchop-,-`;
 
 let letterStarted = false;
 
