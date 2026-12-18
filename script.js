@@ -447,12 +447,20 @@ No matter how many birthdays come and go, I wish to see you smiling in every sin
 
 Keep shining, keep smiling and always be happy.
 
-This is for you...
-      "আমার ভিতর বাহিরে 
-               অন্তরে অন্তরে 
-                    আছো তুমি হৃদয় জুড়ে💗"
-                    
-রাগটা একটু কমাও পিচ্চি, এত মিষ্টি মুখে রাগ একদম মানায় না!🐣🥺
+<div class="birthday-message">
+    <p class="message-intro">This is for you... 💌</p>
+
+    <p class="love-poem">
+        আমার ভিতর বাহিরে,<br>
+        অন্তরে অন্তরে,<br>
+        আছো তুমি হৃদয় জুড়ে। 💗
+    </p>
+
+    <p class="cute-message">
+        রাগটা একটু কমাও পিচ্চি,<br>
+        এত মিষ্টি মুখে রাগ একদম মানায় না! 🐣🥺
+    </p>
+</div>
 
 Once again Happy Birthday My little kocchop-,-💙`;
 
