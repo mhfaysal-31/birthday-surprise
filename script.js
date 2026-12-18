@@ -15,10 +15,13 @@ const nextButtons = document.querySelectorAll(".next-btn");
 function showScreen(index) {
     if (index < 0 || index >= screens.length) return;
 
-    screens[currentScreen].classList.remove("active");
+    const previousScreen = screens[currentScreen];
+    previousScreen.classList.remove("active");
+    stopFloatingHearts(previousScreen);
 
     currentScreen = index;
     screens[currentScreen].classList.add("active");
+    startFloatingHearts(screens[currentScreen]);
 
     const screenId = screens[currentScreen].id;
 
@@ -107,7 +110,10 @@ function createFirework(x, y, size = 1) {
 
     fireworksLayer.appendChild(burst);
 
-    const count = Math.floor(65 + Math.random() * 25);
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    const count = isMobile
+        ? Math.floor(24 + Math.random() * 9)
+        : Math.floor(42 + Math.random() * 13);
     const color = fireworkColors[
         Math.floor(Math.random() * fireworkColors.length)
     ];
@@ -135,7 +141,8 @@ function createFirework(x, y, size = 1) {
         burst.appendChild(spark);
     }
 
-    for (let i = 0; i < 18; i++) {
+    const trailCount = window.matchMedia("(max-width: 600px)").matches ? 6 : 11;
+    for (let i = 0; i < trailCount; i++) {
         const trail = document.createElement("span");
         trail.className = "firework-trail";
 
@@ -156,15 +163,18 @@ function createFirework(x, y, size = 1) {
 
 
 function createGrandFirework(x, y) {
-    createFirework(x, y, 1.15);
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    createFirework(x, y, isMobile ? 0.82 : 1.15);
 
-    setTimeout(() => {
-        createFirework(
-            x + (Math.random() - 0.5) * 45,
-            y + (Math.random() - 0.5) * 45,
-            0.65
-        );
-    }, 180);
+    if (!isMobile) {
+        setTimeout(() => {
+            createFirework(
+                x + (Math.random() - 0.5) * 45,
+                y + (Math.random() - 0.5) * 45,
+                0.65
+            );
+        }, 180);
+    }
 }
 
 
@@ -181,14 +191,18 @@ function startFireworkShow() {
         [width * .50, height * .75]
     ];
 
-    positions.forEach((position, index) => {
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    const selectedPositions = isMobile ? positions.slice(0, 4) : positions;
+
+    selectedPositions.forEach((position, index) => {
         setTimeout(() => {
             if (screens[currentScreen].id !== "screen2") return;
             createGrandFirework(position[0], position[1]);
-        }, index * 450);
+        }, index * (isMobile ? 650 : 450));
     });
 
-    for (let i = 0; i < 10; i++) {
+    const extraBursts = isMobile ? 5 : 12;
+    for (let i = 0; i < extraBursts; i++) {
         setTimeout(() => {
             if (screens[currentScreen].id !== "screen2") return;
 
@@ -196,7 +210,7 @@ function startFireworkShow() {
                 45 + Math.random() * (width - 90),
                 55 + Math.random() * (height * .65)
             );
-        }, 3200 + i * 500);
+        }, (isMobile ? 3000 : 3200) + i * (isMobile ? 850 : 500));
     }
 }
 
@@ -253,7 +267,8 @@ function startWishFireworks() {
     const width = window.innerWidth;
     const height = window.innerHeight;
 
-    for (let i = 0; i < 20; i++) {
+    const burstCount = window.matchMedia("(max-width: 600px)").matches ? 9 : 18;
+    for (let i = 0; i < burstCount; i++) {
         setTimeout(() => {
             createGrandFirework(
                 40 + Math.random() * (width - 80),
@@ -277,7 +292,8 @@ function createConfetti() {
         "#a5d8ff"
     ];
 
-    for (let i = 0; i <40; i++) {
+    const confettiCount = window.matchMedia("(max-width: 600px)").matches ? 24 : 45;
+    for (let i = 0; i < confettiCount; i++) {
         const confetti = document.createElement("div");
 
         confetti.style.position = "fixed";
@@ -321,73 +337,100 @@ function createConfetti() {
    FLOATING LOVE HEARTS ❤️💚🤍💜🖤
 ===================================== */
 
-function createFloatingHearts() {
-    const heartColors = ["❤️", "💚", "🤍", "💜", "🖤"];
+const activeHeartAnimations = new WeakMap();
 
-    screens.forEach(screen => {
-        const container = document.createElement("div");
+function startFloatingHearts(screen) {
+    if (!screen) return;
+
+    let container = screen.querySelector(".floating-hearts");
+    if (!container) {
+        container = document.createElement("div");
         container.className = "floating-hearts";
-
         container.style.position = "absolute";
         container.style.inset = "0";
         container.style.overflow = "hidden";
         container.style.pointerEvents = "none";
         container.style.zIndex = "1";
-
         screen.prepend(container);
+    }
 
-        for (let i = 0; i < 50; i++) {
-            const heart = document.createElement("span");
+    stopFloatingHearts(screen);
+    container.replaceChildren();
 
-            heart.textContent =
-                heartColors[Math.floor(Math.random() * heartColors.length)];
+    const heartColors = ["❤️", "💚", "🤍", "💜", "🖤"];
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    const heartCount = isMobile ? 9 : 18;
+    const animations = [];
 
-            heart.style.position = "absolute";
-            heart.style.left = Math.random() * 100 + "%";
-            heart.style.bottom = "-40px";
-            heart.style.fontSize = (10 + Math.random() * 15) + "px";
-            heart.style.opacity = "0";
-            heart.style.filter =
-                "drop-shadow(0 0 5px rgba(180,210,255,0.35))";
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement("span");
+        heart.textContent = heartColors[Math.floor(Math.random() * heartColors.length)];
+        heart.style.position = "absolute";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.bottom = "-40px";
+        heart.style.fontSize = (isMobile ? 10 : 12) + Math.random() * 10 + "px";
+        heart.style.opacity = "0";
 
-            container.appendChild(heart);
+        container.appendChild(heart);
 
-            const duration = 9000 + Math.random() * 9000;
-            const drift = (Math.random() - 0.5) * 100;
+        const duration = 11000 + Math.random() * 7000;
+        const drift = (Math.random() - 0.5) * 75;
 
-            heart.animate(
-                [
-                    {
-                        transform: "translate3d(0,0,0) rotate(-15deg) scale(.7)",
-                        opacity: 0
-                    },
-                    {
-                        transform: "translate3d(0,-20vh,0) rotate(10deg) scale(1)",
-                        opacity: .75,
-                        offset: .2
-                    },
-                    {
-                        transform: `translate3d(${drift}px,-65vh,0) rotate(-15deg) scale(1.1)`,
-                        opacity: .65,
-                        offset: .7
-                    },
-                    {
-                        transform: `translate3d(${drift * 1.5}px,-115vh,0) rotate(20deg) scale(.7)`,
-                        opacity: 0
-                    }
-                ],
+        const animation = heart.animate(
+            [
                 {
-                    duration,
-                    iterations: Infinity,
-                    delay: Math.random() * -duration,
-                    easing: "linear"
+                    transform: "translate3d(0,0,0) rotate(-15deg) scale(.7)",
+                    opacity: 0
+                },
+                {
+                    transform: "translate3d(0,-20vh,0) rotate(10deg) scale(1)",
+                    opacity: .7,
+                    offset: .2
+                },
+                {
+                    transform: `translate3d(${drift}px,-65vh,0) rotate(-15deg) scale(1.05)`,
+                    opacity: .6,
+                    offset: .7
+                },
+                {
+                    transform: `translate3d(${drift * 1.4}px,-115vh,0) rotate(20deg) scale(.7)`,
+                    opacity: 0
                 }
-            );
-        }
-    });
+            ],
+            {
+                duration,
+                iterations: Infinity,
+                delay: Math.random() * -duration,
+                easing: "linear"
+            }
+        );
+
+        animations.push(animation);
+    }
+
+    activeHeartAnimations.set(screen, animations);
 }
 
-createFloatingHearts();
+function stopFloatingHearts(screen) {
+    if (!screen) return;
+
+    const animations = activeHeartAnimations.get(screen) || [];
+    animations.forEach(animation => animation.cancel());
+    activeHeartAnimations.delete(screen);
+}
+
+/* Start hearts only on the first visible screen. */
+startFloatingHearts(screens[currentScreen]);
+
+/* Pause decorative animations when the page is in the background. */
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        screens.forEach(stopFloatingHearts);
+    } else {
+        startFloatingHearts(screens[currentScreen]);
+    }
+});
+
 
 
 /* =====================================
